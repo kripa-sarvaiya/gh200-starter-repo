@@ -1,0 +1,17 @@
+name: Task 05 - Reusable Workflow and Composite Action
+
+on:
+  push:
+    paths:
+      - .github/workflows/task05-caller.yml
+      - .github/workflows/task05-reusable.yml
+      - .github/actions/task06-greet/**
+  workflow_dispatch:
+
+jobs:
+  use-reusable:
+    uses: ./.github/workflows/task05-reusable.yml
+    with:
+      node-version: '22'
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

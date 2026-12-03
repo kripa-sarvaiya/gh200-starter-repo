@@ -1,0 +1,29 @@
+name: Task 05 - Reusable CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version to install
+        required: true
+        type: string
+    secrets:
+      NPM_TOKEN:
+        required: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Show Node.js version
+        run: |
+          echo "Node version: $(node --version)"
+      - name: Confirm secret was received
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then echo "NPM_TOKEN received"; else echo "NPM_TOKEN is empty" >&2; exit 1; fi
