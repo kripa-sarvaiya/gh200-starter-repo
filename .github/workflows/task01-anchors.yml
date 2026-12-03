@@ -1,0 +1,28 @@
+name: Task 01 - YAML Anchors
+
+on:
+  push:
+    branches: &main_branches
+      - main
+  pull_request:
+    branches: *main_branches
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env: &shared_env
+      NODE_ENV: test
+      API_URL: https://api.example.com
+    steps:
+      - &print_step
+        name: Print environment
+        run: |
+          echo "NODE_ENV is $NODE_ENV"
+          echo "API_URL is $API_URL"
+
+  test:
+    runs-on: ubuntu-latest
+    env: *shared_env
+    steps:
+      - *print_step
