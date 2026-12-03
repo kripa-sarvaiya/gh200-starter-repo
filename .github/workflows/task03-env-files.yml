@@ -1,0 +1,32 @@
+name: Task 03 - Environment Files
+
+on:
+  push:
+    paths:
+      - .github/workflows/task03-env-files.yml
+  workflow_dispatch:
+
+jobs:
+  env-files-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Capture commit info and timestamp
+        id: info
+        run: |
+          echo "short_sha=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+          echo "build_timestamp=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Set build ID
+        env:
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          echo "BUILD_ID=build-${RUN_NUM}" >> "$GITHUB_ENV"
+
+      - name: Print captured values
+        env:
+          COMMIT_SHA: ${{ steps.info.outputs.short_sha }}
+          TIMESTAMP: ${{ steps.info.outputs.build_timestamp }}
+        run: |
+          echo "Commit SHA: $COMMIT_SHA"
+          echo "Build ID: $BUILD_ID"
+          echo "Timestamp: $TIMESTAMP"
