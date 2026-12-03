@@ -1,0 +1,41 @@
+name: Task 07 - Toolcache and Caching
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cache-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Inspect runner environment and toolcache
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner Arch: $RUNNER_ARCH"
+          echo "Image OS: $ImageOS"
+          echo "Image Version: $ImageVersion"
+          echo "Tool Cache Path: $RUNNER_TOOL_CACHE"
+          echo "Preinstalled tools:"
+          ls -la "$RUNNER_TOOL_CACHE"
+
+      - name: Cache test directory
+        id: cache-step
+        uses: actions/cache@v6
+        with:
+          path: ~/task07-cache
+          key: ${{ runner.os }}-task07-${{ hashFiles('.github/workflows/task07-toolcache-cache.yml') }}
+
+      - name: Populate cache directory on miss
+        if: steps.cache-step.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/task07-cache
+          date -u +%Y-%m-%dT%H:%M:%SZ > ~/task07-cache/timestamp.txt
+
+      - name: Verify cache result
+        env:
+          CACHE_HIT: ${{ steps.cache-step.outputs.cache-hit }}
+        run: |
+          echo "Exact cache hit: ${CACHE_HIT:-false}"
+          echo "Stored timestamp: $(cat ~/task07-cache/timestamp.txt)"
