@@ -1,0 +1,17 @@
+name: Greet Environment
+description: Prints a greeting for the target environment and runs a placeholder lint step
+inputs:
+  environment:
+    description: Name of the target environment
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Greet
+      shell: bash
+      env:
+        TARGET_ENV: ${{ inputs.environment }}
+      run: echo "Setting up $TARGET_ENV"
+    - name: Lint
+      shell: bash
+      run: echo "Running linter..."

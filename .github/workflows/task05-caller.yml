@@ -15,3 +15,11 @@ jobs:
       node-version: '22'
     secrets:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  test-composite-action:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/task06-greet
+        with:
+          environment: PRODUCTION
